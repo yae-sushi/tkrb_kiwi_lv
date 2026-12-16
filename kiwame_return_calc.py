@@ -48,10 +48,10 @@ def calc_extra_exp(cur_lv, sword_type, exp, is_cum_exp):
         if exp != -1:
             cur_exp += df[(df["Type"] == "Regular") &
                         (df["Lv."] == cur_lv)]["EXP until Next Lv."] - exp
-        exp_diff = int(cur_exp) - int(base_exp_needed)
+        exp_diff = int(cur_exp.iloc[0]) - int(base_exp_needed.iloc[0])
         return exp_diff
     
-    exp_diff = int(exp) - int(base_exp_needed)
+    exp_diff = int(exp) - int(base_exp_needed.iloc[0])
     return exp_diff
 
 def return_level(cur_lv, sword_type, exp = -1, is_cum_exp = False):
@@ -114,7 +114,7 @@ def validate_exp_remaining(exp_remaining, is_cum_exp):
         max_exp_needed = df[(df["Type"] == "Regular") &
                         (df["Lv."] == cur_lv)]["EXP until Next Lv."]
 
-        if exp_remaining > int(max_exp_needed):
+        if exp_remaining > int(max_exp_needed.iloc[0]):
             return None
     return exp_remaining
 
